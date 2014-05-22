@@ -2,18 +2,24 @@
 %% Please see the informations, terms and conditions at the end
 %% of this file
 
-\NeedsTeXFormat{LaTeX2e}
+\def \pta@Version     {0.1}
+\def \pta@Date        {2014/05/20}
 
-\ProvidesClass{ptapap}[2013/12/13 v0.1 Polish
-  AstronomicalSociety]
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesClass{ptapap}%
+    [\pta@Date v\pta@Version\space Polish Astronomical Society]
+
+\def \ptaTraceAll{\tracingall\tracingcommands=3\tracinglostchars=2\relax}
 
 \RequirePackage{xparse}
 \RequirePackage{trimspaces}
 \RequirePackage{xstring}
 \RequirePackage[T1]{fontenc}
+\RequirePackage{ae,aecompl}
 \RequirePackage[utf8]{inputenc}
 \RequirePackage{fancyhdr}
 \RequirePackage{graphicx}
+\RequirePackage{aas_macros}
 
 % private keywords are prefixed with \pta@
 
@@ -36,7 +42,7 @@
 \geometry{papersize={170mm,250mm},
   left=2cm, right=2cm, top=2cm, bottom=2cm}
 
-
+\RequirePackage[authoryear]{natbib}
 
 % Auxiliary macros
 
@@ -45,7 +51,6 @@
              \meaning \empty
              {}
 
-\def \ptaTraceAll{\tracingall\tracingcommands=3\tracinglostchars=2\relax}
 
 \def \pta@ProcessKeywords
     #1% #1 is the macro, it must a single token, not {tokens}
@@ -115,7 +120,6 @@
           {Only one \string\author* is implemented}%
     \fi}{}%
   \pta@csedef Author::\number \NoOfAuthors\endcsname{#3}%
-  %\expandafter \show \csname Author::\number \NoOfAuthors\endcsname
   \begingroup
      \let \NoValue=\empty
      \edef \a{\endgroup\def \noexpand \tmpKeywords{#2 #4}}\a
@@ -216,7 +220,6 @@
   %
   \vbox{\noindent\strut\raggedright
     \count0=0
-    % \expandafter \show \csname Author::2\endcsname
     \global\setbox\headauthorsbox=\hbox{\csname Author::1\endcsname}
     \loop
         \advance \count0 1
@@ -252,7 +255,7 @@
      \fi
   }
 
-  {\setbox0=\vbox{
+  {\setbox0=\vbox{\small
       \kern\baselineskip
       \count0=0
       \loop
@@ -267,7 +270,7 @@
       \ifnum\count0<\NoOfAffiliations \repeat}
     \unvbox0}
   \medskip
-  \noindent Received: {\it filled by editor}\par
+  \noindent \EditorsNote\par
   \bigskip
   \bigskip
 }
@@ -296,23 +299,26 @@
 \def
 \ptaFootFieldSeparator{\leavevmode\kern2pt\vrule\kern2pt\relax}
 
-\def \ptaJournalDate{Nov 3, 2013}
+\def 
+\ptaFootFieldSeparator{\leavevmode\kern2pt$\star$\kern2pt\relax}
+
+\def \ptaJournalDate{Month 12, 2013}
 \def \ptaJournalVolume{vol.~123}
 \def \ptaArticleURL{pta.edu.pl/proc/2013nov3/123}
 \def \ptaJournalName{PTA Proceedings}
 
 \def \ptaFooter{%
   \ifodd \thepage
-    \ptaArticleURL\hfill
+    \small \ptaArticleURL\hfill
     \ptaJournalName
     \ptaFootFieldSeparator
     \ptaJournalDate
     \ptaFootFieldSeparator
     \ptaJournalVolume
     \ptaFootFieldSeparator
-    \thepage
+    \normalsize \thepage
   \else
-    \thepage
+    \thepage \small
     \ptaFootFieldSeparator
     \ptaJournalName
     \ptaFootFieldSeparator
@@ -320,7 +326,7 @@
     \ptaFootFieldSeparator
     \ptaJournalVolume
     \hfill
-    \ptaArticleURL
+    \ptaArticleURL\normalsize
   \fi
 }
 
@@ -375,6 +381,110 @@
 
 \def \ptaStyleSection{\textbf}
 \def \ptaStyleSubSection{\textsl}
+
+% VERY rough approximation of days since 1 Jan 2000
+\def \pta@ApproxDays#1#2#3{\numexpr #1+
+30*(#2+12*(#3-2000))\relax}
+
+
+% Yes, call me crazy but, just for fun, I am implementing
+% and EXPANDABLE Mouth-Of-TeX implementation of Julian Day
+% The only reason to do that is getting the implementation 
+% of «class is too obsolete» and it might be implemented in the
+% easier way, but implementing it as Julian Day makes simply more
+% fun.
+
+
+% Auxiliary macro:
+% -- yes, Peter Breitenlohner and Phil Taylor, we all love you
+%    for your crazy integer arithmetic. Seriously, I dreamed of
+%    killing all implementors of \numexpr.
+%
+% This macro tries to reimplement \numexpr expr1/expr2 \relax the
+% proper way. The original (see my hate lines above) rounds the
+% integer instead of truncating it. This one truncates.
+
+\newcommand \truncdiv[2]{\expandafter 
+     \truncdivA \expandafter {\number \numexpr
+     #1/#2 \nextnumargument #1\nextnumargument #2\relax}}
+
+% Instead of putting {\numexpr ...\relax}{\numexpr ...\relax}{...} 
+% separate arguments with this macro. They will be all expanded,
+% saving your stack.
+% instead of {\numexpr ...\relax}{\numexpr ...\relax} put
+% {\number\numexpr ... \nextnumargument ... \relax}
+\newcommand \nextnumargument {%
+     % make \def parser happy with proper {} balancing
+     \iffalse{\fi
+      \expandafter \relax
+      \expandafter }%
+      \expandafter {%
+      \number \numexpr
+      \iffalse}\fi}
+
+\newcommand \truncdivA[3]{% #1 is result
+     \numexpr \number \numexpr #1\ifnum \numexpr
+     #1*#3\relax>#2-1\fi\relax\relax}
+
+% 
+% \JulianDay{YEAR}{MONTH}{DAY} (Gregorian Calendar)
+% expands to a \numexpr and should be preceeded by \number
+%
+% The algorithm taken from:
+% http://en.wikipedia.org/wiki/Julian_day#Converting_Julian_or_Gregorian_calendar_date_to_Julian_Day_Number
+% or http://tinyurl.com/convert-gregorian-to-JD
+\newcommand \JulianDay[3]{\numexpr
+     \expandafter \JulianDayContA
+     \expandafter {\number\numexpr
+        #1\nextnumargument
+        #2\nextnumargument
+        #3\nextnumargument
+        % parameter a=floor((14-month)/12): 1 for Jan,Feb, 0 otherwise
+        \ifnum \numexpr #2\relax<3 1\else 0\fi\relax}\relax}
+
+\newcommand \JulianDayContA[4]{\numexpr
+     % #1 -- year
+     % #2 -- month
+     % #3 -- day
+     % #4 -- 1 if Jan or Feb, 0 otherwise, called “a”
+     \expandafter \JulianDayContB
+     \expandafter {\number\numexpr
+       #1\nextnumargument
+       #2\nextnumargument
+       #3\nextnumargument
+       #4\nextnumargument
+       % y = 4800+year-a
+       4800+#1-#4\nextnumargument
+       % m = month + 12a - 3
+       #2+(12*#4)-3\relax}\relax}
+
+\newcommand \JulianDayContB[6]{\numexpr
+     % #1 -- year
+     % #2 -- month
+     % #3 -- day
+     % #4 -- a, =1 for Jan or Feb, =0 otherwise
+     % #5 -- y = 4800+year-a
+     % #6 -- m = month + 12a - 3
+     #3+\expandafter \truncdiv\expandafter{\number\numexpr 153*#6+2\relax}{5}+365*#5+%
+     \truncdiv{#5}{4}-\truncdiv{#5}{100}+%
+     \truncdiv{#5}{400}-32045\relax}
+
+\newcommand \EditorsNote {\noindent \begingroup
+    \def \next ##1/##2/##3\relax{\count0=\numexpr 
+         \JulianDay{\year}{\month}{\day}-
+         \JulianDay{##1}{##2}{##3}\relax
+      \ifnum \count0> 300
+         \kern -2cm
+         \vrule width 0.5cm~\textbf{The file ptapap.cls is
+         \number\count0\relax~days old.} Get a new one:
+         http://users.camk.edu.pl/chris/pta/ptapap.tar.gz~\vrule
+         width 0.5cm
+      \else 
+         Submited on:\dots, Printed on:\dots (filled by the
+         editor)
+      \fi}%
+    \expandafter \next \pta@Date\relax\endgroup\par
+}
 
 \endinput
 

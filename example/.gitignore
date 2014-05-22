@@ -1,0 +1,6 @@
+Makefile.job
+*.stamp*
+*.deps
+*.fls
+*.blg
+*.bbl
