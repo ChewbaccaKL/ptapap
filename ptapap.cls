@@ -3,7 +3,7 @@
 %% of this file
 
 \def \pta@Version     {0.1}
-\def \pta@Date        {2014/05/20}
+\def \pta@Date        {2014/07/04}
 
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{ptapap}%
@@ -109,7 +109,7 @@
 \NoOfAffiliations=0
 \def \CorrespondingAuthorNo{-100000}
 
-\DeclareDocumentCommand \author {s o m o}{
+\DeclareDocumentCommand \author {s O{} m O{}}{
   \advance \NoOfAuthors 1
   \IfBooleanTF{#1}{%
     \ifnum \CorrespondingAuthorNo<0
