@@ -20,6 +20,10 @@
 \RequirePackage{fancyhdr}
 \RequirePackage{graphicx}
 \RequirePackage{aas_macros}
+
+% aas_macros incorrectly defines \jnl@style as \let while \rm is not defined,
+% we need to redefine it correctly
+\def \jnl@style{\rm}
 %\RequirePackage{subfigure}
 
 % private keywords are prefixed with \pta@
@@ -44,6 +48,7 @@
   left=2cm, right=2cm, top=2cm, bottom=2cm}
 
 \RequirePackage[authoryear]{natbib}
+\renewcommand{\bibfont}{\small}
 
 % Auxiliary macros
 
