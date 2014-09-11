@@ -2,3 +2,6 @@
 *.log
 ptapapdoc.pdf
 *~
+tmp
+*.bbl
+*.blg

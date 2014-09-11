@@ -3,7 +3,7 @@
 %% of this file
 
 \def \pta@Version     {0.1}
-\def \pta@Date        {2014/07/04}
+\def \pta@Date        {2014/09/11}
 
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{ptapap}%
@@ -20,6 +20,7 @@
 \RequirePackage{fancyhdr}
 \RequirePackage{graphicx}
 \RequirePackage{aas_macros}
+%\RequirePackage{subfigure}
 
 % private keywords are prefixed with \pta@
 
@@ -262,7 +263,7 @@
         \advance \count0 1
         \raggedright
         \noindent \parshape 1 2em \dimexpr \hsize-2em\relax
-        \llap{\number\count0: }%
+        \llap{\number\count0. }%
         \let\\=\break
         \csname Affil::%
         \csname Affil::\number\count0::Id\endcsname
@@ -379,7 +380,7 @@
 }
 
 
-\def \ptaStyleSection{\textbf}
+\def \ptaStyleSection{\noindent\textbf}
 \def \ptaStyleSubSection{\textsl}
 
 % VERY rough approximation of days since 1 Jan 2000
@@ -485,6 +486,15 @@
       \fi}%
     \expandafter \next \pta@Date\relax\endgroup\par
 }
+
+
+\renewcommand{\figurename}{Fig.}
+
+\def \acknowledgements #{\section*{}\vskip-2\baselineskip
+\noindent \bgroup\bgroup \aftergroup \par\aftergroup \egroup
+\small
+{\it Acknowledgements.}\space
+ \afterassignment \ignorespaces \let \bgroup=}
 
 \endinput
 

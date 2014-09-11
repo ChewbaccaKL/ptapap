@@ -1,0 +1,4 @@
+Please LaTeX the file ptapapdoc for detailed documentation
+On UNIX you can just run make-ptapap-doc.sh
+On Windows you can manually type instructions in make-ptapap-doc.sh
+

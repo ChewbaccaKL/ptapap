@@ -1,6 +1,8 @@
 \documentclass{ptapap}
 
+
 \author{Krzysztof Leszczyński}[CAMK,FICT]
+\author{Michał Bejger}[CAMK]
 \affil[CAMK]{Nicolaus Copernicus Astronomical Center\\
   Bartycka 18, 00--716 Warszawa, Poland}
 \affil[FICT]{A fictional institute just to make non-trivial affiliation}
@@ -70,7 +72,7 @@ figures floats, i.~e. separated from the main text. For instance,
 the figure \ref{fig:piratevswarming} was typeset using
 \begin{verbatim}
    \begin{figure}
-   \includegraphics[width=\textwidth]{pirates1}
+   \includegraphics[width=\textwidth]{fig1-pirates}
    \caption{The graphics is usually full width}
    \label{fig:piratevswarming}
    \end{figure}
@@ -84,24 +86,76 @@ reference numbers. This is a bug/feature in \LaTeX{} and we do we
 little about it except placing this warning.
 
 \begin{figure}
-\includegraphics[width=\textwidth]{pirates1}
+\includegraphics[width=\textwidth]{fig1-pirates}
 \caption{The graphics is usually full width}
 \label{fig:piratevswarming}
 \end{figure}
 
-It's up to you whether you use EPS graphics and use the dvi
-version of your \LaTeX{} or use \texttt{pdflatex} and don't use
-eps files. Unfortunately dvi/dvips version of \LaTeX{} cannot
-deal with pdf (only eps files) while \texttt{pdflatex} can
-natively deal with pdf, png and jpg files while it can't deal
-with pure eps files. If you need to include such files we'll
-recomment using \texttt{pdflatex} instead of plain latex. The
-rule of thumb is: keep conversion of graphic files to necessary
-minimum. 
+It's up to you whether you use EPS graphics and use the dvi version of
+your \LaTeX{} or use \texttt{pdflatex} and don't use eps
+files. Unfortunately dvi/dvips version of \LaTeX{} cannot deal with
+pdf (only eps files) while \texttt{pdflatex} can natively deal with
+pdf, png and jpg files while it can't deal with pure eps files. If you
+need to include such files we'll recomment using \texttt{pdflatex}
+instead of plain latex. The rule of thumb is: keep conversion of
+graphic files to necessary minimum.
+
+Sometimes it's necessary to put two or more figures side-by-side. It's
+done using minipage inside the figure. You can also use
+\texttt{subfig}, \texttt{subfigure} or \texttt{subcaption}
+packages. If you don't know to to deal with complicated graphics do
+not hesitate to leave it more or less correct. We will edit it to make
+it typographically pleasant. 
+
+Here is a example of possible solution of placing two pictures with
+separate caption side by side using minipages.
+
+\begin{verbatim}
+
+\begin{figure}
+  \centering
+  \begin{minipage}{0.48\textwidth}
+    \includegraphics[width=\textwidth]{face-1.pdf}
+    \label{fig:face1}
+    \caption{A scary yellowish smiling face. Why it is yellow?}
+  \end{minipage}
+  \quad
+  \begin{minipage}{0.48\textwidth}
+    \includegraphics[width=\textwidth]{face-2.pdf}
+    \label{fig:face1}
+    \caption{A scary green frowning face}
+  \end{minipage}
+\end{figure}
+
+\end{verbatim}
+
+\begin{figure}
+  \centering
+  \begin{minipage}{0.48\textwidth}
+    \includegraphics[width=\textwidth]{face-1.pdf}
+    \label{fig:face1}
+    \caption{A scary yellowish smiling face. Why it is yellow?}
+  \end{minipage}
+  \quad
+  \begin{minipage}{0.48\textwidth}
+    \includegraphics[width=\textwidth]{face-2.pdf}
+    \label{fig:face1}
+    \caption{A scary green frowning face}
+  \end{minipage}
+\end{figure}
+
 
 \section{BiBTeX and bibliographic style}
 
-Michał i Agata, napiszecie?
+It was decided that PTA Proceedings wants all citations using
+A\&A and ApJ style. Unless you really have to, please don't put
+the literature directly in the text. Use bibtex (natbib). For
+instance one can cite Michał's article as \citep{MNR:MNR14891}
+and Agata\&Bożena's as \citep{rozanska2011iron}. You can get
+the detailed instruction for this at \texttt{http://merkel.zoneo.net/Latex/natbib.php}
+
+
+
 
 \section{Input and output encoding}
 
@@ -118,5 +172,12 @@ If you absolutely can't use UTF-8, you can type
 \verb+\usepackage[...]{inputenc}+ but keep in mind we'll have to
 reencode your text.
 
+
+\acknowledgements{We thank Pirates for inspiration. Without you and
+  Bobby Henderson we would not create this fine ptapap class.}
+
+
+\bibliographystyle{ptapap}
+\bibliography{ptapapdoc}
 
 \end{document}
