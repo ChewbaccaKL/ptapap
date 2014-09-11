@@ -493,7 +493,7 @@
 }
 
 
-\renewcommand{\figurename}{Fig.}
+\renewcommand{\figurename}{\small Fig.}
 
 \def \acknowledgements #{\section*{}\vskip-2\baselineskip
 \noindent \bgroup\bgroup \aftergroup \par\aftergroup \egroup
