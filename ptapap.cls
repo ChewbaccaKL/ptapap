@@ -3,7 +3,7 @@
 %% of this file
 
 \def \pta@Version     {0.1}
-\def \pta@Date        {2014/09/11}
+\def \pta@Date        {2014/12/04}
 
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{ptapap}%
@@ -20,6 +20,7 @@
 \RequirePackage{fancyhdr}
 \RequirePackage{graphicx}
 \RequirePackage{aas_macros}
+% \RequirePackage{caption}
 
 % aas_macros incorrectly defines \jnl@style as \let while \rm is not defined,
 % we need to redefine it correctly
@@ -49,6 +50,7 @@
 
 \RequirePackage[authoryear]{natbib}
 \renewcommand{\bibfont}{\small}
+\setlength{\bibsep}{4pt plus 2pt minus 2pt}
 
 % Auxiliary macros
 
@@ -125,7 +127,13 @@
           {There must be only ONE corresponding author}%
           {Only one \string\author* is implemented}%
     \fi}{}%
-  \pta@csedef Author::\number \NoOfAuthors\endcsname{#3}%
+  \begingroup
+     \let \protect \@unexpandable@protect
+     \edef \a{\endgroup
+       \def \expandafter \noexpand \csname
+         Author::\number\NoOfAuthors\endcsname
+         {#3}}
+  \a
   \begingroup
      \let \NoValue=\empty
      \edef \a{\endgroup\def \noexpand \tmpKeywords{#2 #4}}\a
@@ -251,14 +259,17 @@
            \ifnum \count0<\numexpr \NoOfAuthors-1\relax
               ,
            \else
-              , and~%
+               \kern 0.2em\relax and~%
            \fi
         \fi
-     \ifnum \count0<\NoOfAuthors\relax\repeat
-     \ifdim \wd\headauthorsbox>0.9\hsize
+    \ifnum \count0<\NoOfAuthors
+      \relax
+    \repeat
+    %
+    \ifdim \wd\headauthorsbox>0.9\hsize
        \global\setbox\headauthorsbox=\hbox{%
-         \csname Author::1\endcsname, et al.}%
-     \fi
+          \csname Author::1\endcsname, et al.}%
+    \fi
   }
 
   {\setbox0=\vbox{\small
@@ -300,7 +311,6 @@
 
 \def \ArticleFirstPage{51}
 
-\setcounter{page}{\ArticleFirstPage}
 
 \def
 \ptaFootFieldSeparator{\leavevmode\kern2pt\vrule\kern2pt\relax}
@@ -486,8 +496,8 @@
          http://users.camk.edu.pl/chris/pta/ptapap.tar.gz~\vrule
          width 0.5cm
       \else 
-         Submited on:\dots, Printed on:\dots (filled by the
-         editor)
+       \strut \iffalse Submited on:\dots, Printed on:\dots (filled by the
+         editor)\fi
       \fi}%
     \expandafter \next \pta@Date\relax\endgroup\par
 }
@@ -500,6 +510,28 @@
 \small
 {\it Acknowledgements.}\space
  \afterassignment \ignorespaces \let \bgroup=}
+
+\let \acknowledgments = \acknowledgements
+
+
+\InputIfFileExists{ptapap-local}{\relax
+}%
+{%
+  \setcounter{page}{\ArticleFirstPage}
+}
+
+
+\let \oldfnum@table=\fnum@table
+\let \oldfnum@figure=\fnum@figure
+\def \fnum@table{\small \oldfnum@table}
+\def \fnum@figure{\small \oldfnum@figure}
+
+
+     
+
+     
+
+
 
 \endinput
 
