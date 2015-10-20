@@ -2,8 +2,8 @@
 %% Please see the informations, terms and conditions at the end
 %% of this file
 
-\def \pta@Version     {0.1}
-\def \pta@Date        {2014/12/04}
+\def \pta@Version     {0.9.2}
+\def \pta@Date        {2015/10/20}
 
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{ptapap}%
