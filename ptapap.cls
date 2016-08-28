@@ -2,8 +2,8 @@
 %% Please see the informations, terms and conditions at the end
 %% of this file
 
-\def \pta@Version     {0.9.2}
-\def \pta@Date        {2015/10/20}
+\def \pta@Version     {1.0.0}
+\def \pta@Date        {2016/08/28}
 
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{ptapap}%
@@ -45,7 +45,7 @@
 \LoadClass[10pt]{article}
 \RequirePackage{geometry}
 % \geometry{b5paper,margin=2cm,includehead,includefoot}
-\geometry{papersize={170mm,250mm},
+\geometry{papersize={168mm,244mm},
   left=2cm, right=2cm, top=2cm, bottom=2cm}
 
 \RequirePackage[authoryear]{natbib}
@@ -489,7 +489,7 @@
     \def \next ##1/##2/##3\relax{\count0=\numexpr 
          \JulianDay{\year}{\month}{\day}-
          \JulianDay{##1}{##2}{##3}\relax
-      \ifnum \count0> 300
+      \ifnum \count0> 3600
          \kern -2cm
          \vrule width 0.5cm~\textbf{The file ptapap.cls is
          \number\count0\relax~days old.} Get a new one:
