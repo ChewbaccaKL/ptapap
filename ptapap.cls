@@ -2,8 +2,8 @@
 %% Please see the informations, terms and conditions at the end
 %% of this file
 
-\def \pta@Version     {1.0.0}
-\def \pta@Date        {2016/08/28}
+\def \pta@Version     {1.0.1}
+\def \pta@Date        {2017/4/4}
 
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{ptapap}%
@@ -318,10 +318,13 @@
 \def 
 \ptaFootFieldSeparator{\leavevmode\kern2pt$\star$\kern2pt\relax}
 
-\def \ptaJournalDate{Month 12, 2013}
-\def \ptaJournalVolume{vol.~123}
-\def \ptaArticleURL{pta.edu.pl/proc/2013nov3/123}
-\def \ptaJournalName{PTA Proceedings}
+% In the real paper this will be replaced by the concrete journal date and volume.
+\edef \ptaJournalDate{\today}
+\edef \ptaJournalVolume{vol.~123}
+\def \next#1#2#3#4#5\relax{\lowercase{\def \next{#2#3#4}}}%
+\expandafter\next\number0\today\relax
+\edef \ptaArticleURL{pta.edu.pl/proc/\the\year\next\the\day/123}
+\edef \ptaJournalName{PTA Proceedings}
 
 \def \ptaFooter{%
   \ifodd \thepage
