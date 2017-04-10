@@ -2,8 +2,8 @@
 %% Please see the informations, terms and conditions at the end
 %% of this file
 
-\def \pta@Version     {1.0.1}
-\def \pta@Date        {2017/4/4}
+\def \pta@Version     {1.0.3}
+\def \pta@Date        {2017/04/04}
 
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{ptapap}%
@@ -321,8 +321,8 @@
 % In the real paper this will be replaced by the concrete journal date and volume.
 \edef \ptaJournalDate{\today}
 \edef \ptaJournalVolume{vol.~123}
-\def \next#1#2#3#4#5\relax{\lowercase{\def \next{#2#3#4}}}%
-\expandafter\next\number0\today\relax
+\def \next#1#2#3#4\relax{\lowercase{\edef \next{#1#2#3}}}%
+\expandafter\next\ptaJournalDate\relax
 \edef \ptaArticleURL{pta.edu.pl/proc/\the\year\next\the\day/123}
 \edef \ptaJournalName{PTA Proceedings}
 
