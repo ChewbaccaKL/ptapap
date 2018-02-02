@@ -366,12 +366,12 @@ FUNCTION {bibinfo.warn}
 FUNCTION {format.eprint}
 { eprint duplicate$ empty$
     'skip$
-    { "\eprint"
+    { "\eprint" 
       archive empty$
         'skip$
-        { "[" * archive * "]" * }
+      { "[" * archive * "]" * }
       if$
-      "{" * swap$ * "}" *
+      "{" * "arXiv:\," * swap$ * "}" *
     }
   if$
 }
@@ -962,7 +962,7 @@ FUNCTION {article}
 { output.bibitem
   format.authors "author" output.check
   author format.key output
-  format.title "title" output.check
+%%  format.title "title" output.check
   crossref missing$
     {
       journal
@@ -1018,7 +1018,7 @@ FUNCTION {booklet}
 { output.bibitem
   format.authors output
   author format.key output
-  format.title "title" output.check
+%%  format.title "title" output.check
   howpublished "howpublished" bibinfo.check output
   address "address" bibinfo.check output
   format.date "year" output.check
@@ -1067,7 +1067,7 @@ FUNCTION {incollection}
 { output.bibitem
   format.authors "author" output.check
   author format.key output
-  format.title "title" output.check
+%%  format.title "title" output.check
   crossref missing$
     { format.in.ed.booktitle "booktitle" output.check
       format.bvolume output
@@ -1090,7 +1090,7 @@ FUNCTION {inproceedings}
 { output.bibitem
   format.authors "author" output.check
   author format.key output
-  format.title "title" output.check
+%%  format.title "title" output.check
   crossref missing$
     { format.in.ed.booktitle "booktitle" output.check
       format.bvolume output
@@ -1149,7 +1149,7 @@ FUNCTION {misc}
 { output.bibitem
   format.authors output
   author format.key output
-  format.title output
+%%  format.title output
   howpublished "howpublished" bibinfo.check output
   format.date "year" output.check
   format.url output
@@ -1197,8 +1197,8 @@ FUNCTION {techreport}
 { output.bibitem
   format.authors "author" output.check
   author format.key output
-  format.title
-  "title" output.check
+%%  format.title
+%%  "title" output.check
   format.tr.number output.nonnull
   institution "institution" bibinfo.warn output
   address "address" bibinfo.check output
@@ -1213,7 +1213,7 @@ FUNCTION {unpublished}
 { output.bibitem
   format.authors "author" output.check
   author format.key output
-  format.title "title" output.check
+%%  format.title "title" output.check
   format.date "year" output.check
   format.url output
   format.note "note" output.check
