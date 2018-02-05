@@ -2,8 +2,8 @@
 %% Please see the informations, terms and conditions at the end
 %% of this file
 
-\def \pta@Version     {1.0.3}
-\def \pta@Date        {2017/04/04}
+\def \pta@Version     {1.0.4}
+\def \pta@Date        {2018/02/05}
 
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{ptapap}%
@@ -382,9 +382,9 @@
   {section}%
   {1}%
   {\z@}%
-  {-\baselineskip}
-  {\baselineskip}
-  {\ptaStyleSection}
+  {-\baselineskip}%
+  {\baselineskip}%
+  {\ptaStyleSection}%
 }
 
 \long \def \subsection
@@ -392,9 +392,9 @@
   {subsection}%
   {2}%
   {\z@}%
-  {-\baselineskip}
-  {\baselineskip}
-  {\ptaStyleSubSection}
+  {-\baselineskip}%
+  {\baselineskip}%
+  {\ptaStyleSubSection}%
 }
 
 
