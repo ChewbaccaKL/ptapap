@@ -1,13 +1,13 @@
 \documentclass{ptapap}
 
-
 \author{Krzysztof Leszczyński}[CAMK,FICT]
-\author{Michał Bejger}[CAMK]
+\author{Michał Bejger}[CAMK,UU]
 \affil[CAMK]{Nicolaus Copernicus Astronomical Center\\
   Bartycka 18, 00--716 Warszawa, Poland}
+\affil[UU]{Unseen University}
 \affil[FICT]{A fictional institute just to make non-trivial affiliation}
 
-\title{A Very Short Introduction to PTA Proceedings Format}
+\title{A Short Introduction to PTA Proceedings Format and Style Guidelines}
 
 \begin{document}
 
@@ -29,9 +29,16 @@ properties.
 
 \section{Using the class}
 
-As I stated before, it's best to see this very file
-\texttt{ptapapdoc.tex} and use it as a base of your own
-manuscript. Every manuscript needs at least one author, a title
+Use this file (\texttt{ptapapdoc.tex}) as a base of your own
+manuscript. 
+
+\begin{itemize} 
+  \item When submitting to the PTA proceedings, please rename 
+the file using your last name, e.g., in case your name is Nicolaus Copernicus, 
+this file should be called \texttt{copernicus.tex}.
+\end{itemize} 
+
+ Every manuscript needs at least one author, a title
 and \verb+\maketitle+ command as the first typesetting command
 after the \verb+\begin{document}+. The quite minimal example:
 \begin{verbatim}
@@ -56,29 +63,29 @@ The class itself loads most common \LaTeX{} packages including
 \section{The need of simplicity}
 
 Your manuscripts are meant to be printed as a part of a bounded
-book. They will be also releases in the form of ebook for reading
-on portable devices. It's not uncommon to see a curious
-scientists browsing an interesting article on her cell phone
-during the boring seminar. Both outputs have very little in
-common and producing the ebook requires different parsing. That
-means the \TeX-hackers should minimize their creativity as
-possibly sticking to pure text. If you need a feature that this
-class doesn't provide, drop us an email and we'll try to fix it.
+book, with possible releases in the form of ebook for reading
+on portable devices. Both outputs have very little in
+common; producing the ebook requires different parsing. We ask 
+the \TeX-hackers to minimize their creativity and stick 
+to pure text. If you need a feature which is not supported, 
+drop us an email\footnote{\texttt{ptapap@camk.edu.pl}}, 
+and we'll try to make it happen.
 
-\section{Using Graphics}
+\section{Using graphics}
 
 Unless it's necessary otherwise, all graphics should be placed in
 figures floats, i.~e. separated from the main text. For instance,
-the figure \ref{fig:piratevswarming} was typeset using
+the figure \ref{fig:1} was typeset using
 \begin{verbatim}
-   \begin{figure}
-   \includegraphics[width=\textwidth]{fig1-pirates}
-   \caption{The graphics is usually full width}
-   \label{fig:piratevswarming}
-   \end{figure}
+    \begin{figure}
+    \includegraphics[width=\textwidth]{fig1}
+    \caption{The graphics is usually full width. 
+    Ah, splendid times doing science stuff in the early Renaissance...}
+    \label{fig:1}
+    \end{figure}
 \end{verbatim}
 and then you can reference its number in text using
-\verb+\ref{fig:piratevswarming}+.
+\verb+\ref{fig:1}+.
 There are some \LaTeX{} peculiarities that lurks for an
 inattentive author. The \verb+\label+ statement must be placed
 after the \verb+\caption+ statement. Otherwise you can get wrong
@@ -86,19 +93,19 @@ reference numbers. This is a bug/feature in \LaTeX{} and we do we
 little about it except placing this warning.
 
 \begin{figure}
-\includegraphics[width=\textwidth]{fig1-pirates}
-\caption{The graphics is usually full width}
-\label{fig:piratevswarming}
+\includegraphics[width=\textwidth]{fig1}
+\caption{The graphics is usually full width. 
+Ah, splendid times doing science stuff in the early Renaissance...}
+\label{fig:1}
 \end{figure}
 
-It's up to you whether you use EPS graphics and use the dvi version of
-your \LaTeX{} or use \texttt{pdflatex} and don't use eps
-files. Unfortunately dvi/dvips version of \LaTeX{} cannot deal with
-pdf (only eps files) while \texttt{pdflatex} can natively deal with
-pdf, png and jpg files while it can't deal with pure eps files. If you
-need to include such files we'll recomment using \texttt{pdflatex}
-instead of plain latex. The rule of thumb is: keep conversion of
-graphic files to necessary minimum.
+It's up to you whether you use EPS graphics and use the dvi version of your
+\LaTeX{}, or use \texttt{pdflatex}. Unfortunately dvi/dvips version of \LaTeX{}
+cannot deal with pdf (only eps files), while \texttt{pdflatex} deals with pdf,
+png and jpg files, while it fails at pure eps files. If you need to include
+such files we'll recommend using \texttt{pdflatex} instead of plain
+\texttt{latex}. The rule of thumb is: keep conversion of graphic files to
+necessary minimum, stick to vector graphics if possible for best print results. 
 
 Sometimes it's necessary to put two or more figures side-by-side. It's
 done using minipage inside the figure. You can also use
@@ -116,13 +123,13 @@ separate caption side by side using minipages.
   \centering
   \begin{minipage}{0.48\textwidth}
     \includegraphics[width=\textwidth]{face-1.pdf}
-    \caption{A scary yellowish smiling face. Why it is yellow?}
+    \caption{Dapper young Nicolaus we all know and adore.}
     \label{fig:face1}
   \end{minipage}
   \quad
   \begin{minipage}{0.48\textwidth}
     \includegraphics[width=\textwidth]{face-2.pdf}
-    \caption{A scary green frowning face}
+    \caption{Time makes a fool of us all, eh?}
     \label{fig:face2}
   \end{minipage}
 \end{figure}
@@ -133,13 +140,13 @@ separate caption side by side using minipages.
   \centering
   \begin{minipage}{0.48\textwidth}
     \includegraphics[width=\textwidth]{face-1.pdf}
-    \caption{A scary yellowish smiling face. Why it is yellow?}
+    \caption{Dapper young Nicolaus we all know and adore.}
     \label{fig:face1}
   \end{minipage}
   \quad
   \begin{minipage}{0.48\textwidth}
     \includegraphics[width=\textwidth]{face-2.pdf}
-    \caption{A scary green frowning face}
+    \caption{Time makes a fool of us all, eh?}
     \label{fig:face2}
   \end{minipage}
 \end{figure}
@@ -147,37 +154,87 @@ separate caption side by side using minipages.
 
 \section{BiBTeX and bibliographic style}
 
-It was decided that PTA Proceedings wants all citations using
-A\&A and ApJ style. Unless you really have to, please don't put
-the literature directly in the text. Use bibtex (natbib). For
-instance one can cite Michał's article as \citep{MNR:MNR14891}
-and Agata\&Bożena's as \citep{rozanska2011iron}. You can get
-the detailed instruction for this at \texttt{http://merkel.zoneo.net/Latex/natbib.php}
+For simplicity, the PTA Proceedings use the {\aap} and {\apj} style for
+citations. Abbreviations of journal names are taken from
+\texttt{aas\_macros.sty}\footnote{Originally at \texttt{http://doc.adsabs.harvard.edu/abs\_doc/aas\_macros.sty}, but also propagated with this \texttt{ptapap} class.}.     
 
-pic \ref{fig:face1} pic \ref{fig:face2}.
+\begin{itemize} 
+  \item Please don't put the literature references directly at the end of the document like that:  
+\begin{verbatim} 
+\begin{thebibliography}{}
+\bibitem[Copernicus(1543)]{1543droc.book.....C} 
+Copernicus, N.\ 1543, Norimbergae, Apud J.~Petreium, 1543; 
+[Bruxelles, Culture et Civilisation, 1966],
+\end{thebibliography} 
+\end{verbatim} 
+\end{itemize} 
 
+Use instead the \texttt{bibtex} (natbib), with the \texttt{bibtex} bibliography
+file \texttt{yourname.bib}:  
 
+\begin{verbatim} \bibliography{yourname} \end{verbatim}
+
+In the original version of this document, we use the \texttt{ptapapdoc.bib}.
+\texttt{BiBTeX} is nice, because one can easily copy the from the NASA ADS,
+place it into a file (e.g., \texttt{yourname.bib}) and reuse it forever.  For
+instance, if the file \texttt{yourname.bib} contains the following entry, 
+
+\begin{verbatim} 
+@BOOK{1543droc.book.....C,
+   author = {{Copernicus}, N.},
+    title = "{D revolutionibus orbium coelestium}",
+ keywords = {SOLAR SYSTEM, ASTRONOMY: EARLY WORKS TO 1800},
+booktitle = {Norimbergae, Apud J.~Petreium, 1543; 
+            [Bruxelles, Culture et Civilisation, 1966]},
+     year = 1543,
+   adsurl = {http://adsabs.harvard.edu/abs/1543droc.book.....C},
+  adsnote = {Provided by the SAO/NASA Astrophysics Data System}
+}
+\end{verbatim} 
+
+one can cite Nicolaus Copernicus' original edition as \citet{1543droc.book.....C}
+with \texttt{\textbackslash citet}, as well as other references with
+\texttt{\textbackslash citep}, if need be \citep{1985mwpn.book.....K}. When the
+citation appears in brackets, please use \texttt{\textbackslash citealt}
+instead of \texttt{\textbackslash citet} (like here,
+\citealt{1543droc.book.....C}); follow the Internet
+links\footnote{\texttt{http://merkel.zoneo.net/Latex/natbib.php}} to get
+detailed instructions.  
 
 
 \section{Input and output encoding}
 
-The class enforces UTF-8 encoding. While it's possible to use
-different encoding in your manuscript, we strongly suggest
-keeping UTF-8. That way, we can't keep the manuscript simple for
-external processing without dealing with myriads of available
-encodings. We assume, UTF-8 is de facto standard of encoding in
-the second decade of XXI century. Keep the life simple.  Usually
-if you just type English with ASCII, your file is already
-properly encoded.
+The class enforces UTF-8 encoding. While it is possible to use different
+encoding in your manuscript, we strongly suggest keeping UTF-8. That way, we 
+keep the manuscript simple for external processing without dealing with
+myriads of available encodings. We assume that UTF-8 is {\it de facto} standard of
+encoding in the second decade of XXI century. 
 
 If you absolutely can't use UTF-8, you can type
-\verb+\usepackage[...]{inputenc}+ but keep in mind we'll have to
-reencode your text.
+\verb+\usepackage[...]{inputenc}+ but keep in mind we'll have to re-encode your
+text.
 
+\section{Style guidelines} 
 
-\acknowledgements{We thank Pirates for inspiration. Without you and
-  Bobby Henderson we would not create this fine ptapap class.}
+Here are some simple style rules we would like to keep (no particular order at this point): 
 
+\begin{itemize} 
+
+  \item for quotation marks, use single quotation mark: ' and twice the single quotation mark: ''. If you use single quotations marks, then use double quotation marks for a quote within a quote (and vice versa), 
+  \item do not use colors in Table/Figure captions,
+  \item use Figure, Equation at the beginning of the sentence, but Fig., Figs. (in case of many), Eq., Eqs., in the middle of the sentence,
+  \item write Fig.~1, Eq.~2, not Fig.~(1), Eq.~(2),    
+  \item do not abbreviate Table, 
+  \item keep numbering of sections (\texttt{\textbackslash section}, not \texttt{\textbackslash section*}), 
+  \item keep paragraphs intended,
+  \item use either British or American spelling consistently,  
+  \item use footnotes for Internet websites\footnote{Take a look at this cool site: \texttt{https://www.pta.edu.pl/proc} .}, 
+  \item write the units with the Roman font (in math mode it requires \texttt{\textbackslash text\{\}} or \texttt{\textbackslash mathrm\{\}} of \texttt{amsmath}),  
+  \item use vector graphics for best printing results, but try to make the files as small in size as possible.  
+
+\end{itemize} 
+
+\acknowledgements{We thank Nicolaus Copernicus for inspiration for this \texttt{ptapap} class. This work was partially supported by the Polish Astronomical Society and the Nicolaus Copernicus Astronomical Institute, Warsaw, Poland.}
 
 \bibliographystyle{ptapap}
 \bibliography{ptapapdoc}

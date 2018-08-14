@@ -1,6 +1,8 @@
 #! /bin/sh
-pdflatex ptapapdoc
-bibtex ptapapdoc
-pdflatex ptapapdoc
-pdflatex ptapapdoc
 
+filename=$1
+
+pdflatex ${filename} 
+bibtex ${filename}
+pdflatex ${filename}
+pdflatex ${filename}
