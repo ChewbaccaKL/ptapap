@@ -233,6 +233,7 @@
   % Enumerate authors
   %
   \vbox{\noindent\strut\raggedright
+    \large 
     \count0=0
     \global\setbox\headauthorsbox=\hbox{\csname Author::1\endcsname}
     \loop
@@ -272,7 +273,7 @@
     \fi
   }
 
-  {\setbox0=\vbox{\small
+  {\setbox0=\vbox{\footnotesize  
       \kern\baselineskip
       \count0=0
       \loop
@@ -303,7 +304,7 @@
 {\par\begingroup
   \leftskip=2em
   \rightskip=\leftskip
-  \small
+  \small  
   \@afterindentfalse
   \@afterheading
 }
