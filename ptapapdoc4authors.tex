@@ -1,12 +1,14 @@
 \documentclass{ptapap}
 
+\author{Agata R\.o\'za\'nska}[CAMK,PAS]
 \author{Krzysztof Leszczyński}[CAMK,FICT]
 \author{Michał Bejger}[CAMK,UU]
-\affil[CAMK]{Nicolaus Copernicus Astronomical Center, Polish Academy of Sciences, Bartycka 18, 00--716 Warszawa, Poland}
+\affil[CAMK]{Nicolaus Copernicus Astronomical Center, Polish Academy of Sciences, Bartycka 18, 00--716 Warsaw, Poland}
 \affil[UU]{Unseen University}
 \affil[FICT]{A fictional institute just to make non-trivial affiliation}
+\affil[PAS]{Polish Astronomical Society, Bartycka 18, 00--716 Warsaw, Poland}
 
-\title{A Short Introduction to PTA Proceedings Format and Style Guidelines}
+\title{A Short Introduction to PAS Proceedings Format and Style Guidelines}
 
 \begin{document}
 
@@ -17,7 +19,8 @@
 This document serves both as a documentation and as a template for writing
 articles. It also contains a short style guide and a list of do's and don'ts
 for authors and editors. Feel free to used this template while writing your 
-contributions to PTA. 
+contributions to Polish Astronomical Society (PAS) conference proceedings.
+The articles containing only abstract will be not be accepted.
 
 \end{abstract}
 
@@ -26,16 +29,18 @@ contributions to PTA.
 The articles for PTA Proceedings should be submitted as a
 \LaTeX{} file using the class \texttt{ptapap}. This class is
 based on the basic class \texttt{article} and inherits all its
-properties.
+properties. Please, send to us only the source files .tex, .bib and all figures
+compressed by tar or gzip into the file named by the surname of the first
+author. {\bf Compressed directories will be not accepted}. 
 
 \section{Using the class}
 
 Use this file (\texttt{ptapapdoc4authors.tex}) as a base of your own
-manuscript. Please rename it to the surname of the first author.
+manuscript. 
 
 \begin{itemize} 
-  \item When submitting to the PTA proceedings, please rename 
-the file using your last name, e.g., in case your name is Nicolaus Copernicus, 
+  \item When submitting to the PAS proceedings, please {\bf rename 
+the file using your last name}, e.g., in case your name is Nicolaus Copernicus, 
 this file should be called \texttt{copernicus.tex}.
 \end{itemize} 
 
@@ -67,10 +72,50 @@ Your manuscripts are meant to be printed as a part of a bounded
 book, with possible releases in the form of ebook for reading
 on portable devices. Both outputs have very little in
 common; producing the ebook requires different parsing. We ask 
-the \TeX-hackers to minimize their creativity and stick 
-to pure text. If you need a feature which is not supported, 
+the authors to use only options supported by our style.
+If you need a feature which is not supported, 
 drop us an email\footnote{\texttt{ptapap@camk.edu.pl}}, 
 and we'll try to make it happen.
+
+\begin{figure}
+\includegraphics[width=\textwidth]{fig1}
+\caption{The graphics is usually full width. 
+Ah, splendid times doing science stuff in the early Renaissance...}
+\label{fig:1}
+\end{figure}
+
+\section{Using equations}
+
+The \LaTeX{} is specially devoted to edit state of art mathematical equations.
+Please, use only simple equations in the main body of the paper. More compicated equations should
+be separated from the main text and properly labeled. For example, single Eq.~\ref{eq:1}
+can be typed as:
+\begin{verbatim}
+\begin{equation}
+\frac{1}{\nu} \frac{\partial(\nu < \upsilon_{\rm z}^{2}>)}{\partial z} =
+- \frac{\partial \Phi}{\partial z},
+ \label{eq1}
+\end{equation}
+\end{verbatim}
+which in the end gives:
+\begin{equation}
+\frac{1}{\nu} \frac{\partial(\nu < \upsilon_{\rm z}^{2}>)}{\partial z} =
+- \frac{\partial \Phi}{\partial z},
+\label{eq1}
+\end{equation}
+nevertheless, the compliated equation may be written as an array:
+
+\begin{align}
+\alpha_{\rm B} \Omega P_{\rm tot} 
+&= \frac{dF_{\rm mag}}{dz} + \mathcal{H}_{\rm rec} + \mathcal{H}_{\rm mag} \nonumber \\ 
+&= \frac{d}{dz} \left( 2 P_{\rm mag} v_{\rm B} \right) + \left(2 \xi \Omega P_{\rm mag} - v_{\rm B} \frac{dP_{\rm mag}}{dz} \right).
+\end{align}
+
+\begin{gather}
+\Lambda_{\rm rad}  \left( \rho, T, T_{\rm rad} \right) \equiv  4 \sigma \rho  \left[  \kappa_{\rm ff}^{\rm P} \left( T^4 - T_{\rm rad}^4 \right)  + \kappa_{\rm es} T_{\rm rad}^4 \frac{ 4k\left( T - T_{\rm rad} \right) }{ m_e c^2 } \right] \nonumber
+\\  
+= 4 \sigma \rho \left( T - T_{\rm rad} \right) \left[  \kappa_{\rm ff}^{\rm P} \left(T + T_{\rm rad} \right) \left(T^2 + T^2_{\rm rad} \right)  + \kappa_{\rm es}  \frac{ 4kT^4_{\rm rad} }{ m_e c^2 }. \right] \label{eq:cooling}
+\end{gather}
 
 \section{Using graphics}
 
@@ -90,14 +135,22 @@ and then you can reference its number in text using
 There are some \LaTeX{} peculiarities that lurks for an
 inattentive author. The \verb+\label+ statement must be placed
 after the \verb+\caption+ statement. Otherwise you can get wrong
-reference numbers. This is a bug/feature in \LaTeX{} and we do we
-little about it except placing this warning.
+reference numbers. This is a bug/feature in \LaTeX{} and we cannot do much
+about it except placing this warning.
 
 \begin{figure}
-\includegraphics[width=\textwidth]{fig1}
-\caption{The graphics is usually full width. 
-Ah, splendid times doing science stuff in the early Renaissance...}
-\label{fig:1}
+  \centering
+  \begin{minipage}{0.48\textwidth}
+    \includegraphics[width=\textwidth]{face-1.pdf}
+    \caption{Dapper young Nicolaus we all know and adore.}
+    \label{fig:face1}
+  \end{minipage}
+  \quad
+  \begin{minipage}{0.48\textwidth}
+    \includegraphics[width=\textwidth]{face-2.pdf}
+    \caption{Time makes a fool of us all, eh?}
+    \label{fig:face2}
+  \end{minipage}
 \end{figure}
 
 It's up to you whether you use EPS graphics and use the dvi version of your
@@ -111,7 +164,7 @@ necessary minimum, stick to vector graphics if possible for best print results.
 Sometimes it's necessary to put two or more figures side-by-side. It's
 done using minipage inside the figure. You can also use
 \texttt{subfig}, \texttt{subfigure} or \texttt{subcaption}
-packages. If you don't know to to deal with complicated graphics do
+packages. If you don't know how to deal with complicated graphics do
 not hesitate to leave it more or less correct. We will edit it to make
 it typographically pleasant. 
 
@@ -137,25 +190,9 @@ separate caption side by side using minipages.
 
 \end{verbatim}
 
-\begin{figure}
-  \centering
-  \begin{minipage}{0.48\textwidth}
-    \includegraphics[width=\textwidth]{face-1.pdf}
-    \caption{Dapper young Nicolaus we all know and adore.}
-    \label{fig:face1}
-  \end{minipage}
-  \quad
-  \begin{minipage}{0.48\textwidth}
-    \includegraphics[width=\textwidth]{face-2.pdf}
-    \caption{Time makes a fool of us all, eh?}
-    \label{fig:face2}
-  \end{minipage}
-\end{figure}
-
-
 \section{BiBTeX and bibliographic style}
 
-For simplicity, the PTA Proceedings use the {\aap} and {\apj} style for
+For simplicity, the PAS Proceedings use the {\aap} and {\apj} style for
 citations. Abbreviations of journal names are taken from
 \texttt{aas\_macros.sty}\footnote{Originally at \texttt{http://doc.adsabs.harvard.edu/abs\_doc/aas\_macros.sty}, but also propagated with this \texttt{ptapap} class.}.     
 
@@ -167,15 +204,14 @@ citations. Abbreviations of journal names are taken from
 Copernicus, N.\ 1543, Norimbergae, Apud J.~Petreium, 1543; 
 [Bruxelles, Culture et Civilisation, 1966],
 \end{thebibliography} 
-\end{verbatim} 
+\end{verbatim}
+\item Use instead the \texttt{bibtex} (natbib), with the \texttt{bibtex} bibliography
+  file \texttt{yourname.bib}:
+  \begin{verbatim} \bibliography{yourname} \end{verbatim}
 \end{itemize} 
 
-Use instead the \texttt{bibtex} (natbib), with the \texttt{bibtex} bibliography
-file \texttt{yourname.bib}:  
-
-\begin{verbatim} \bibliography{yourname} \end{verbatim}
-
-In the original version of this document, we use the \texttt{ptapapdoc.bib}.
+In the original version of this document, we use the
+\texttt{ptapapdoc4authors.bib}.
 \texttt{BiBTeX} is nice, because one can easily copy the from the NASA ADS,
 place it into a file (e.g., \texttt{yourname.bib}) and reuse it forever.  For
 instance, if the file \texttt{yourname.bib} contains the following entry, 
@@ -192,8 +228,7 @@ booktitle = {Norimbergae, Apud J.~Petreium, 1543;
   adsnote = {Provided by the SAO/NASA Astrophysics Data System}
 }
 \end{verbatim} 
-
-one can cite Nicolaus Copernicus' original edition as \citet{1543droc.book.....C}
+In the above example, one can cite Nicolaus Copernicus' original edition as \citet{1543droc.book.....C}
 with \texttt{\textbackslash citet}, as well as other references with
 \texttt{\textbackslash citep}, if need be \citep{1985mwpn.book.....K}. When the
 citation appears in brackets, please use \texttt{\textbackslash citealt}
@@ -202,18 +237,9 @@ instead of \texttt{\textbackslash citet} (like here,
 links\footnote{\texttt{http://merkel.zoneo.net/Latex/natbib.php}} to get
 detailed instructions.  
 
+{\bf Please, send us .bib file together with your .tex file. The only .bbl will be not accepted}. 
 
-\section{Input and output encoding}
 
-The class enforces UTF-8 encoding. While it is possible to use different
-encoding in your manuscript, we strongly suggest keeping UTF-8. That way, we 
-keep the manuscript simple for external processing without dealing with
-myriads of available encodings. We assume that UTF-8 is {\it de facto} standard of
-encoding in the second decade of XXI century. 
-
-If you absolutely can't use UTF-8, you can type
-\verb+\usepackage[...]{inputenc}+ but keep in mind we'll have to re-encode your
-text.
 
 \section{Style guidelines} 
 
@@ -233,7 +259,18 @@ Here are some simple style rules we would like to keep (no particular order at t
   \item write the units with the Roman font (in math mode it requires \texttt{\textbackslash text\{\}} or \texttt{\textbackslash mathrm\{\}} of \texttt{amsmath}),  
   \item use vector graphics for best printing results, but try to make the files as small in size as possible.  
 
-\end{itemize} 
+\end{itemize}
+
+\section{Input and output encoding}
+
+The class enforces UTF-8 encoding.
+We strongly suggest authors keeping UTF-8 in their manuscripts.
+We assume that UTF-8 is {\it de facto} standard of
+encoding in the second decade of XXI century. 
+
+If you absolutely can't use UTF-8, you can type
+\verb+\usepackage[...]{inputenc}+ but keep in mind we'll have to re-encode your
+text.
 
 \acknowledgements{We thank Nicolaus Copernicus for inspiration for this \texttt{ptapap} class. This work was partially supported by the Polish Astronomical Society and the Nicolaus Copernicus Astronomical Institute, Warsaw, Poland.}
 
