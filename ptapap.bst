@@ -979,7 +979,7 @@ FUNCTION {article}
   if$
   format.url output
   format.note output
-  format.eprint output
+  % format.eprint output
   fin.entry
 }
 FUNCTION {book}
@@ -1011,7 +1011,7 @@ FUNCTION {book}
   format.date "year" output.check
   format.url output
   format.note output
-  format.eprint output
+  % format.eprint output
   fin.entry
 }
 FUNCTION {booklet}
@@ -1025,7 +1025,7 @@ FUNCTION {booklet}
   format.book.pages output
   format.url output
   format.note output
-  format.eprint output
+  % format.eprint output
   fin.entry
 }
 
@@ -1059,7 +1059,7 @@ FUNCTION {inbook}
   format.date "year" output.check
   format.url output
   format.note output
-  format.eprint output
+  % format.eprint output
   fin.entry
 }
 
@@ -1083,7 +1083,7 @@ FUNCTION {incollection}
   if$
   format.url output
   format.note output
-  format.eprint output
+  % format.eprint output
   fin.entry
 }
 FUNCTION {inproceedings}
@@ -1110,7 +1110,7 @@ FUNCTION {inproceedings}
   if$
   format.url output
   format.note output
-  format.eprint output
+  % format.eprint output
   fin.entry
 }
 FUNCTION {conference} { inproceedings }
@@ -1125,7 +1125,7 @@ FUNCTION {manual}
   format.date "year" output.check
   format.url output
   format.note output
-  format.eprint output
+  % format.eprint output
   fin.entry
 }
 
@@ -1141,7 +1141,7 @@ FUNCTION {mastersthesis}
   format.date "year" output.check
   format.url output
   format.note output
-  format.eprint output
+  % format.eprint output
   fin.entry
 }
 
@@ -1154,7 +1154,7 @@ FUNCTION {misc}
   format.date "year" output.check
   format.url output
   format.note output
-  format.eprint output
+  % format.eprint output
   fin.entry
 }
 FUNCTION {phdthesis}
@@ -1169,7 +1169,7 @@ FUNCTION {phdthesis}
   format.date "year" output.check
   format.url output
   format.note output
-  format.eprint output
+  % format.eprint output
   fin.entry
 }
 
@@ -1189,7 +1189,7 @@ FUNCTION {proceedings}
   format.date "year" output.check
   format.url output
   format.note output
-  format.eprint output
+  % format.eprint output
   fin.entry
 }
 
@@ -1205,7 +1205,7 @@ FUNCTION {techreport}
   format.date "year" output.check
   format.url output
   format.note output
-  format.eprint output
+  % format.eprint output
   fin.entry
 }
 

@@ -2,8 +2,8 @@
 %% Please see the informations, terms and conditions at the end
 %% of this file
 
-\def \pta@Version     {1.0.4}
-\def \pta@Date        {2018/02/05}
+\def \pta@Version     {1.0.6}
+\def \pta@Date        {2018/08/17}
 
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{ptapap}%
@@ -116,6 +116,7 @@
 \newcount \NoOfAffiliations
 \NoOfAffiliations=0
 \def \CorrespondingAuthorNo{-100000}
+\newif \ifpta@authoristeam \pta@authoristeamfalse
 
 \DeclareDocumentCommand \author {s O{} m O{}}{
   \advance \NoOfAuthors 1
@@ -132,7 +133,11 @@
      \edef \a{\endgroup
        \def \expandafter \noexpand \csname
          Author::\number\NoOfAuthors\endcsname
-         {#3}}
+         {#3}%
+       \def \expandafter \noexpand \csname
+       Author::\number \NoOfAuthors::isTeam\endcsname
+       {\ifpta@authoristeam 1\else 0\fi}%
+     }%
   \a
   \begingroup
      \let \NoValue=\empty
@@ -143,7 +148,9 @@
    \let~\expandafter
   ~~~}~\pta@GobbleMeaningPrefix\meaning \tmpKeywords
   \relax \relax \relax
+  \pta@authoristeamfalse
 }
+\def \team{\pta@authoristeamtrue\author}
 
 \def \pta@EmailCS#1{%
   \ifnum #1=0
@@ -233,9 +240,8 @@
   % Enumerate authors
   %
   \vbox{\noindent\strut\raggedright
-    \large 
     \count0=0
-    \global\setbox\headauthorsbox=\hbox{\csname Author::1\endcsname}
+    \global\setbox\headauthorsbox=\hbox{\csname Author::1\endcsname}%
     \loop
         \advance \count0 1
         \count1=0
@@ -273,7 +279,7 @@
     \fi
   }
 
-  {\setbox0=\vbox{\footnotesize  
+  {\setbox0=\vbox{\ptapapAffiliationFont
       \kern\baselineskip
       \count0=0
       \loop
@@ -287,8 +293,6 @@
         ::Text\endcsname\par
       \ifnum\count0<\NoOfAffiliations \repeat}
     \unvbox0}
-  \medskip
-  \noindent \EditorsNote\par
   \bigskip
   \bigskip
 }
@@ -296,6 +300,9 @@
 \newbox \headtitlebox
 \newbox \headauthorsbox
 
+\newcommand \ptapapAffiliationFont{\fontsize{6pt}{8pt}%
+  \sffamily
+  \selectfont}
 
 \newcommand \headtitle[1]{\gdef \@headtitle{#1}}
 
@@ -304,7 +311,7 @@
 {\par\begingroup
   \leftskip=2em
   \rightskip=\leftskip
-  \small  
+  \small
   \@afterindentfalse
   \@afterheading
 }
@@ -529,7 +536,7 @@
 \let \oldfnum@figure=\fnum@figure
 \def \fnum@table{\small \oldfnum@table}
 \def \fnum@figure{\small \oldfnum@figure}
-
+\renewcommand{\tablename}{Tab.}
 
      
 
