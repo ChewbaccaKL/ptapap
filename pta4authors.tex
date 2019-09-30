@@ -8,7 +8,7 @@
 \affil[UU]{Unseen University}
 \affil[PAS]{Polish Astronomical Society, Bartycka 18, 00--716 Warsaw, Poland}
 
-\title{A Short Introduction to PAS Proceedings Format and Style Guidelines}
+\title{A Short Introduction to PTA Proceedings Format and Style Guidelines}
 
 \begin{document}
 
@@ -19,7 +19,7 @@
 This document serves both as a documentation and as a template for writing
 articles. It also contains a short style guide and a list of do's and don'ts
 for authors and editors. Feel free to used this template while writing your 
-contributions to Polish Astronomical Society (PAS) conference proceedings.
+contributions to Polish Astronomical Society conference proceedings.
 The articles containing only abstract will be not be accepted.
 
 \end{abstract}
@@ -29,16 +29,43 @@ The articles containing only abstract will be not be accepted.
 The articles for PTA Proceedings should be submitted as a
 \LaTeX{} file using the class \texttt{ptapap}. This class is
 based on the basic class \texttt{article} and inherits all its
-properties. Please, send to us only the source files .tex, .bib and all figures
-compressed by tar or gzip into the file named by the surname of the first
-author. {\bf Compressed directories will be not accepted}. 
+properties.
+
+\subsection{Submission procedure}
+
+{\bf The only submission adress is:}
+\begin{verbatim}
+ptapap@camk.edu.pl
+\end{verbatim}
+When submitting to PTA proceedings, please {\bf rename 
+your files using your last name}, e.g., in case your name is Nicolaus Copernicus, 
+these files should be called \texttt{copernicus.tex} and  \texttt{copernicus.bib}.
+In case of several
+papers uploaded, please also use the numbering in the file name.
+
+Please, send us only the source files, i.e.: \texttt{.tex}, \texttt{.bib} and all figures, all
+together compressed into one file named the same as \texttt{.tex} file.
+Typically \texttt{tar} and \texttt{gzip} compressions are most wellcome, using the command:
+\begin{verbatim}
+tar cvzf surname.tar.gz surname.tex surname.bib fig1.jpg fig2.jpg ...
+\end{verbatim}
+{\bf Compressed directories will not be accepted.}
+
+\subsection{The need of simplicity}
+
+Your manuscripts are meant to be printed as a part of a bounded
+book, with possible releases in the form of ebook for reading
+on portable devices. Both outputs have very little in
+common; producing the ebook requires different parsing. {\bf We ask 
+the authors to use only options supported by our style.}
+If you need a feature which is not supported, 
+drop us an email\footnote{\texttt{ptapap@camk.edu.pl}}, 
+and we'll try to make it happen.
 
 \section{Using the class}
 
-Use this file (\texttt{ptapapdoc4authors.tex}) as a base of your own
-manuscript.   When submitting to the PAS proceedings, please {\bf rename 
-the file using your last name}, e.g., in case your name is Nicolaus Copernicus, 
-this file should be called \texttt{copernicus.tex}.
+Use this file (\texttt{pta4authors.tex}) as a base of your own
+manuscript.
 
  Every manuscript needs at least one author, a title
 and \verb+\maketitle+ command as the first typesetting command
@@ -62,16 +89,7 @@ after the \verb+\begin{document}+. The quite minimal example:
 The class itself loads most common \LaTeX{} packages including
 \texttt{graphicx} and bibliographic.
 
-\section{The need of simplicity}
 
-Your manuscripts are meant to be printed as a part of a bounded
-book, with possible releases in the form of ebook for reading
-on portable devices. Both outputs have very little in
-common; producing the ebook requires different parsing. We ask 
-the authors to use only options supported by our style.
-If you need a feature which is not supported, 
-drop us an email\footnote{\texttt{ptapap@camk.edu.pl}}, 
-and we'll try to make it happen.
 
 \begin{figure}
 \includegraphics[width=\textwidth]{fig1}
@@ -84,7 +102,7 @@ Splendid times doing science stuff in the early Renaissance.}
 
 The \LaTeX{} is specially devoted to edit state of art mathematical equations.
 Please, use only simple equations in the main body of the paper. More complicated equations should be separated from the main text and properly labeled. For example, single Eq.~\ref{eq1}
-was typeset using:
+may be typeset using:
 \begin{verbatim}
 \begin{equation}
 \frac{1}{\nu} \frac{\partial(\nu < \upsilon_{\rm z}^{2}>)}{\partial z} =
@@ -98,7 +116,7 @@ which in the end gives:
 - \frac{\partial \Phi}{\partial z},
 \label{eq1}
 \end{equation}
-nevertheless, the compliated equation may be written as an arrays in the following way:
+nevertheless, the compliated equation may be written as arrays in the following way:
 
 \begin{align}
 \alpha_{\rm B} \Omega P_{\rm tot} 
@@ -132,9 +150,7 @@ the Fig.~\ref{fig:1} was typeset using:
     \end{figure}
 \end{verbatim}
 and then you can reference its number in text using
-\verb+\ref{fig:1}+.
-There are some \LaTeX{} peculiarities that lurks for an
-inattentive author. The \verb+\label+ statement must be placed
+\verb+\ref{fig:1}+. The \verb+\label+ statement must be placed
 after the \verb+\caption+ statement. Otherwise you can get wrong
 reference numbers. This is a bug/feature in \LaTeX{} and we cannot do much
 about it except placing this warning.
@@ -163,18 +179,14 @@ such files we'll recommend using \texttt{pdflatex} instead of plain
 necessary minimum, stick to vector graphics if possible for best print results. 
 
 Sometimes it's necessary to put two or more figures side-by-side. It is strongly 
-recommended to divide one figure into two or more panels.  You can also use
-\texttt{subfig}, \texttt{subfigure} or \texttt{subcaption}
-packages. If you don't know how to deal with complicated graphics do
-not hesitate to leave it more or less correct. We will edit it to make
-it typographically pleasant. 
+recommended to divide one figure into two or more panels.
+If you don't know how to deal with complicated graphics do
+not hesitate to leave it more or less correct. 
 
 Here is an example of possible solution of placing two pictures with
 separate caption side by side using minipages (less recommended option, which may
 be changed by editor, when necessary). 
-
 \begin{verbatim}
-
 \begin{figure}
   \centering
   \begin{minipage}{0.48\textwidth}
@@ -248,7 +260,7 @@ Use instead the \texttt{bibtex} (natbib), with the \texttt{bibtex} bibliography
 
 
 In the original version of this document, we use the
-\texttt{ptapapdoc4authors.bib}.
+\texttt{pta4authors.bib}.
 \texttt{BiBTeX} is nice, because one can easily copy the from the NASA ADS,
 place it into a file (e.g., \texttt{yourname.bib}) and reuse it forever.  For
 instance, if the file \texttt{yourname.bib} contains the following entry, 
@@ -298,7 +310,8 @@ Here are some simple style rules we would like to keep (no particular order at t
   \item use footnotes for Internet websites\footnote{Take a look at this cool site: \texttt{https://www.pta.edu.pl/proc} .}, 
   \item write the units with the Roman font (in math mode it requires \texttt{\textbackslash text\{\}} or \texttt{\textbackslash mathrm\{\}} of \texttt{amsmath}),  
   \item mathematical symbols should be written in italic, while their superscripts or subscripts 
-  should be in Roman font, as in case of magnetic flux: $F_{\rm mag}$, 
+    should be in Roman font, as in case of magnetic flux: $F_{\rm mag}$,
+  \item names of functions should be in Roman as: $\log g$ by typing \verb+$\log g$+,
   \item use vector graphics for best printing results, but try to make the files as small in size as possible,
   \item if any of the above rules are unclear, please drop us an email. 
 
@@ -315,9 +328,12 @@ If you absolutely can't use UTF-8, you can type
 \verb+\usepackage[...]{inputenc}+ but keep in mind we'll have to re-encode your
 text.
 
-\acknowledgements{We thank Nicolaus Copernicus for inspiration for this \texttt{ptapap} class. This work was partially supported by the Polish Astronomical Society and the Nicolaus Copernicus Astronomical Center, Warsaw, Poland.}
+\acknowledgements{We thank Krzysztof Leszczy{\'n}ski and Micha{\l } Bejger
+  for creating and developing this \texttt{ptapap} class.
+  This work was partially supported by the Polish Astronomical Society and the Nicolaus
+  Copernicus Astronomical Center, Warsaw, Poland.}
 
 \bibliographystyle{ptapap}
-\bibliography{ptapapdoc4authors}
+\bibliography{pta4authors}
 
 \end{document}
