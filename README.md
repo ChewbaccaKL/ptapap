@@ -1,4 +1,4 @@
-Please LaTeX the file `ptapapdoc` for documentation. 
+Please LaTeX the file `pta4authors` for documentation. 
 
 ## UNIX 
 
